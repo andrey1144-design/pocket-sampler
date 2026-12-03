@@ -113,8 +113,11 @@ export default function App() {
       setPads(engine.getAllInfo());
       setBusy(false);
 
+      // After loading, go back to PLAY so the pad plays on the next tap.
+      if (loaded > 0) setMode('play');
+
       const notes: string[] = [];
-      if (loaded > 0) notes.push(`Loaded ${loaded} sample${loaded === 1 ? '' : 's'}.`);
+      if (loaded > 0) notes.push(`Loaded ${loaded} sample${loaded === 1 ? '' : 's'}. Tap a pad to play.`);
       if (failed.length > 0) notes.push(`Could not read: ${failed.join(', ')}. Try WAV, MP3 or M4A.`);
       if (files.length > room) notes.push(`Only ${room} pad${room === 1 ? '' : 's'} left, extra files skipped.`);
       if (saveFailed) notes.push('Could not save to this device.');
