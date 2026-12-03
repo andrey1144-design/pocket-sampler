@@ -63,6 +63,7 @@ export default function App() {
   );
 
   const handleUp = useCallback((index: number) => {
+    engine.unlock();
     setActive((prev) => {
       if (!prev.has(index)) return prev;
       const next = new Set(prev);
@@ -72,6 +73,7 @@ export default function App() {
   }, []);
 
   const openPicker = useCallback((index: number) => {
+    engine.unlock();
     loadTarget.current = index;
     fileInput.current?.click();
   }, []);
@@ -86,7 +88,6 @@ export default function App() {
   const handleFiles = useCallback(
     async (files: File[]) => {
       if (files.length === 0) return;
-      engine.unlock();
       setBusy(true);
       const start = loadTarget.current;
       const failed: string[] = [];
